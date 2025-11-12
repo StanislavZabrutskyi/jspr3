@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Робота з датами</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+      color: #222;
+    }
+    h1 { text-align: center; color: #0077cc; }
+    .block {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      margin: 15px 0;
+      padding: 15px 20px;
+    }
+    code { color: #0077cc; }
+  </style>
+</head>
+<body>
+
+<h1>Завдання з об’єктом Date у JavaScript</h1>
+
+<div class="block">
+  <h3>1. Створення дати 20 лютого 2021, 3:12 ранку</h3>
+  <p id="task1"></p>
+</div>
+
+<div class="block">
+  <h3>2. Функція <code>getWeekDay(date)</code></h3>
+  <p id="task2"></p>
+</div>
+
+<div class="block">
+  <h3>3. Функція <code>getLastDayOfMonth(year, month)</code></h3>
+  <p id="task3"></p>
+</div>
+
+<div class="block">
+  <h3>4. Функція <code>getSecondsToTomorrow()</code></h3>
+  <p id="task4"></p>
+</div>
+
+<div class="block">
+  <h3>5. Функція <code>formatDate(date)</code></h3>
+  <p id="task5"></p>
+</div>
+
+<script>
+// ===== 1 =====
+let date1 = new Date(2021, 1, 20, 3, 12); // місяць 1 = лютий
+document.getElementById("task1").innerText = "Дата: " + date1.toString();
+
+// ===== 2 =====
+function getWeekDay(date) {
+  const days = ['НД', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'];
+  return days[date.getDay()];
+}
+let exampleDate = new Date(2012, 0, 3); // 3 січня 2012 — ВТ
+document.getElementById("task2").innerText =
+  `День тижня для ${exampleDate.toDateString()} → ${getWeekDay(exampleDate)}`;
+
+// ===== 3 =====
+function getLastDayOfMonth(year, month) {
+  let date = new Date(year, month + 1, 0); // 0 = останній день попереднього місяця
+  return date.getDate();
+}
+document.getElementById("task3").innerText =
+  `Останній день лютого 2020 року: ${getLastDayOfMonth(2020, 1)}`;
+
+// ===== 4 =====
+function getSecondsToTomorrow() {
+  let now = new Date();
+  let tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  let diff = tomorrow - now;
+  return Math.round(diff / 1000);
+}
+document.getElementById("task4").innerText =
+  `До завтра залишилось ${getSecondsToTomorrow()} секунд`;
+
+// ===== 5 =====
+function formatDate(date) {
+  let diff = new Date() - date;
+
+  if (diff < 1000) return 'прямо зараз';
+
+  let sec = Math.floor(diff / 1000);
+  if (sec < 60) return `${sec} сек. назад`;
+
+  let min = Math.floor(diff / 60000);
+  if (min < 60) return `${min} хв. назад`;
+
+  let d = [
+    '0' + date.getDate(),
+    '0' + (date.getMonth() + 1),
+    '' + date.getFullYear().toString().slice(-2),
+    '0' + date.getHours(),
+    '0' + date.getMinutes()
+  ].map(e => e.slice(-2));
+
+  return `${d[0]}.${d[1]}.${d[2]} ${d[3]}:${d[4]}`;
+}
+
+let now = new Date();
+let oneMinAgo = new Date(now - 60000);
+document.getElementById("task5").innerText =
+  `Приклад форматування (1 хв назад): ${formatDate(oneMinAgo)}`;
+</script>
+
+</body>
+</html>
